@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="860" viewBox="0 0 1800 860">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fbff"/>
+      <stop offset="100%" stop-color="#eef7f3"/>
+    </linearGradient>
+    <linearGradient id="inputGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="backboneGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="layerGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#86efac"/>
+      <stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+    <linearGradient id="ecaGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fed7aa"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <linearGradient id="classifierGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ddd6fe"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+    <marker id="arrow" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto">
+      <path d="M 0 0 L 14 7 L 0 14 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto">
+      <path d="M 0 0 L 14 7 L 0 14 z" fill="#2563eb"/>
+    </marker>
+    <style>
+      .title { font: 800 44px Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 500 22px Arial, sans-serif; fill: #475569; }
+      .box-title { font: 800 26px Arial, sans-serif; fill: #ffffff; }
+      .box-title-dark { font: 800 26px Arial, sans-serif; fill: #111827; }
+      .box-text { font: 500 18px Arial, sans-serif; fill: #f8fafc; }
+      .box-text-dark { font: 500 18px Arial, sans-serif; fill: #1f2937; }
+      .small { font: 600 15px Arial, sans-serif; fill: #334155; }
+      .tag { font: 700 16px Arial, sans-serif; fill: #0f172a; }
+      .arrow { stroke: #334155; stroke-width: 5; fill: none; marker-end: url(#arrow); }
+      .arrow-blue { stroke: #2563eb; stroke-width: 4; fill: none; marker-end: url(#arrowBlue); }
+      .thin { stroke: #94a3b8; stroke-width: 2.5; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="1800" height="860" fill="url(#bg)"/>
+
+  <text x="900" y="70" text-anchor="middle" class="title">ResNet18 + Efficient Channel Attention Architecture</text>
+  <text x="900" y="108" text-anchor="middle" class="subtitle">AI-generated vs real image classification pipeline</text>
+
+  <!-- Input -->
+  <g filter="url(#shadow)">
+    <rect x="55" y="250" width="190" height="220" rx="24" fill="url(#inputGrad)"/>
+    <rect x="85" y="290" width="130" height="95" rx="12" fill="#ffffff" opacity="0.22"/>
+    <circle cx="125" cy="330" r="26" fill="#ffffff" opacity="0.38"/>
+    <path d="M 88 385 L 125 350 L 154 375 L 176 352 L 215 385 Z" fill="#ffffff" opacity="0.42"/>
+  </g>
+  <text x="150" y="512" text-anchor="middle" class="tag">Input Image</text>
+  <text x="150" y="540" text-anchor="middle" class="small">224 x 224 RGB</text>
+
+  <!-- Stem -->
+  <g filter="url(#shadow)">
+    <rect x="330" y="245" width="230" height="230" rx="24" fill="url(#backboneGrad)"/>
+    <text x="445" y="310" text-anchor="middle" class="box-title">ResNet18 Stem</text>
+    <text x="445" y="350" text-anchor="middle" class="box-text">Conv7x7</text>
+    <text x="445" y="382" text-anchor="middle" class="box-text">BatchNorm + ReLU</text>
+    <text x="445" y="414" text-anchor="middle" class="box-text">MaxPool</text>
+  </g>
+
+  <!-- Backbone frozen -->
+  <g filter="url(#shadow)">
+    <rect x="650" y="190" width="310" height="340" rx="28" fill="url(#backboneGrad)"/>
+    <text x="805" y="255" text-anchor="middle" class="box-title">Pretrained Backbone</text>
+    <rect x="690" y="295" width="230" height="48" rx="14" fill="#f8fafc" opacity="0.92"/>
+    <text x="805" y="326" text-anchor="middle" class="box-text-dark">layer1</text>
+    <rect x="690" y="360" width="230" height="48" rx="14" fill="#f8fafc" opacity="0.92"/>
+    <text x="805" y="391" text-anchor="middle" class="box-text-dark">layer2</text>
+    <rect x="690" y="425" width="230" height="48" rx="14" fill="#f8fafc" opacity="0.92"/>
+    <text x="805" y="456" text-anchor="middle" class="box-text-dark">layer3</text>
+    <text x="805" y="505" text-anchor="middle" class="box-text">general visual features</text>
+  </g>
+  <rect x="720" y="540" width="170" height="36" rx="18" fill="#e2e8f0"/>
+  <text x="805" y="564" text-anchor="middle" class="small">mostly frozen</text>
+
+  <!-- layer4 -->
+  <g filter="url(#shadow)">
+    <rect x="1050" y="245" width="250" height="230" rx="26" fill="url(#layerGrad)"/>
+    <text x="1175" y="310" text-anchor="middle" class="box-title">Fine-tuned</text>
+    <text x="1175" y="345" text-anchor="middle" class="box-title">layer4</text>
+    <text x="1175" y="395" text-anchor="middle" class="box-text">task-specific</text>
+    <text x="1175" y="425" text-anchor="middle" class="box-text">feature learning</text>
+  </g>
+
+  <!-- feature map -->
+  <g>
+    <rect x="1362" y="272" width="82" height="142" rx="8" fill="#fb923c" opacity="0.35"/>
+    <rect x="1372" y="262" width="82" height="142" rx="8" fill="#fb923c" opacity="0.48"/>
+    <rect x="1382" y="252" width="82" height="142" rx="8" fill="#fb923c" opacity="0.65"/>
+    <rect x="1392" y="242" width="82" height="142" rx="8" fill="#fb923c" opacity="0.90"/>
+    <text x="1410" y="445" text-anchor="middle" class="small">Feature map</text>
+    <text x="1410" y="470" text-anchor="middle" class="small">512 x 7 x 7</text>
+  </g>
+
+  <!-- ECA internals -->
+  <g filter="url(#shadow)">
+    <rect x="610" y="635" width="590" height="145" rx="26" fill="#ffffff"/>
+    <text x="905" y="674" text-anchor="middle" class="box-title-dark">Efficient Channel Attention (ECA)</text>
+    <rect x="648" y="700" width="105" height="48" rx="14" fill="#bae6fd"/>
+    <text x="700" y="731" text-anchor="middle" class="box-text-dark">GAP</text>
+    <rect x="790" y="700" width="130" height="48" rx="14" fill="#fed7aa"/>
+    <text x="855" y="731" text-anchor="middle" class="box-text-dark">1D Conv</text>
+    <rect x="958" y="700" width="120" height="48" rx="14" fill="#fecaca"/>
+    <text x="1018" y="731" text-anchor="middle" class="box-text-dark">Sigmoid</text>
+    <circle cx="1135" cy="724" r="24" fill="#fef3c7" stroke="#f59e0b" stroke-width="4"/>
+    <text x="1135" y="734" text-anchor="middle" style="font: 800 31px Arial, sans-serif; fill:#92400e;">x</text>
+    <path d="M 755 724 L 785 724" class="arrow-blue"/>
+    <path d="M 922 724 L 952 724" class="arrow-blue"/>
+    <path d="M 1080 724 L 1104 724" class="arrow-blue"/>
+  </g>
+
+  <!-- Classifier -->
+  <g filter="url(#shadow)">
+    <rect x="1510" y="230" width="235" height="260" rx="26" fill="url(#classifierGrad)"/>
+    <text x="1628" y="295" text-anchor="middle" class="box-title">Classifier</text>
+    <text x="1628" y="340" text-anchor="middle" class="box-text">Global Avg Pool</text>
+    <text x="1628" y="372" text-anchor="middle" class="box-text">Fully Connected</text>
+    <rect x="1548" y="412" width="160" height="48" rx="24" fill="#ffffff" opacity="0.92"/>
+    <text x="1628" y="443" text-anchor="middle" class="box-text-dark">Fake / Real</text>
+  </g>
+
+  <!-- arrows main -->
+  <path d="M 250 360 L 320 360" class="arrow"/>
+  <path d="M 565 360 L 640 360" class="arrow"/>
+  <path d="M 968 360 L 1040 360" class="arrow"/>
+  <path d="M 1305 360 L 1350 360" class="arrow"/>
+  <path d="M 1468 360 L 1500 360" class="arrow"/>
+
+  <!-- ECA callout arrows -->
+  <path d="M 1410 410 C 1365 590 1165 615 1135 694" class="arrow-blue"/>
+  <path d="M 1135 754 C 1210 820 1365 625 1415 485" class="arrow-blue"/>
+  <text x="1308" y="640" class="small">channel weights reweight features</text>
+
+  <!-- Result badge -->
+  <g filter="url(#shadow)">
+    <rect x="620" y="122" width="560" height="50" rx="25" fill="#0f172a"/>
+    <text x="900" y="155" text-anchor="middle" style="font: 800 22px Arial, sans-serif; fill:#ffffff;">
+      Final controlled result: ECA = 89.84% accuracy | F1(fake) = 0.9011
+    </text>
+  </g>
+
+  <!-- Legend -->
+  <g>
+    <rect x="70" y="690" width="30" height="20" rx="5" fill="#38bdf8"/>
+    <text x="112" y="706" class="small">Input</text>
+    <rect x="205" y="690" width="30" height="20" rx="5" fill="#94a3b8"/>
+    <text x="247" y="706" class="small">Pretrained ResNet18</text>
+    <rect x="430" y="690" width="30" height="20" rx="5" fill="#22c55e"/>
+    <text x="472" y="706" class="small">Fine-tuned layer</text>
+    <rect x="70" y="725" width="30" height="20" rx="5" fill="#f97316"/>
+    <text x="112" y="741" class="small">ECA attention</text>
+    <rect x="205" y="725" width="30" height="20" rx="5" fill="#8b5cf6"/>
+    <text x="247" y="741" class="small">Classifier</text>
+  </g>
+</svg>
