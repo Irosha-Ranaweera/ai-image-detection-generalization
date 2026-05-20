@@ -1,0 +1,78 @@
+{
+  "metadata": {
+    "data_dir": "/kaggle/input/datasets/irosharanaweera97/ai-vs-real-images/ddata",
+    "model_name": "resnet18",
+    "epochs": "5",
+    "batch_size": 32,
+    "learning_rate": "5e-5",
+    "transform_mode": "rgb",
+    "fine_tune_layer4": true,
+    "num_workers": 2,
+    "device": "cuda",
+    "class_names": [
+      "fake",
+      "real"
+    ],
+    "positive_class": "fake",
+    "dataset_sizes": {
+      "train": 72328,
+      "val": 18081,
+      "test": 21776,
+      "total": 112185
+    },
+    "checkpoints": {
+      "baseline": "/kaggle/input/models/irosharanaweera97/eca-ai-vs-real-imagedetection/pytorch/default/1/best_resnet18_layer4.pth",
+      "eca": "/kaggle/input/models/irosharanaweera97/eca-ai-vs-real-imagedetection/pytorch/default/1/best_eca_resnet18_layer4.pth"
+    }
+  },
+  "summary": [
+    {
+      "model": "ResNet18 baseline",
+      "dataset_total": 112185,
+      "train_size": 72328,
+      "val_size": 18081,
+      "test_size": 21776,
+      "epochs": "5",
+      "batch_size": 32,
+      "learning_rate": "5e-5",
+      "transform_mode": "rgb",
+      "fine_tune_layer4": true,
+      "accuracy": 0.8320168993387216,
+      "precision_fake": 0.749352667011911,
+      "recall_fake": 0.9740359649966343,
+      "f1_fake": 0.8470480013380164,
+      "roc_auc": 0.9490573798166525,
+      "total_parameters": 11177538,
+      "trainable_parameters": 8394754,
+      "checkpoint": "/kaggle/input/models/irosharanaweera97/eca-ai-vs-real-imagedetection/pytorch/default/1/best_resnet18_layer4.pth"
+    },
+    {
+      "model": "ResNet18 + ECA",
+      "dataset_total": 112185,
+      "train_size": 72328,
+      "val_size": 18081,
+      "test_size": 21776,
+      "epochs": "5",
+      "batch_size": 32,
+      "learning_rate": "5e-5",
+      "transform_mode": "rgb",
+      "fine_tune_layer4": true,
+      "accuracy": 0.9107733284349743,
+      "precision_fake": 0.8661874242161788,
+      "recall_fake": 0.9617270891431868,
+      "f1_fake": 0.9114604693552062,
+      "roc_auc": 0.9744517264698351,
+      "total_parameters": 11690541,
+      "trainable_parameters": 8394757,
+      "checkpoint": "/kaggle/input/models/irosharanaweera97/eca-ai-vs-real-imagedetection/pytorch/default/1/best_eca_resnet18_layer4.pth"
+    }
+  ],
+  "mcnemar_test": {
+    "baseline_correct_eca_wrong": 383,
+    "baseline_wrong_eca_correct": 2098,
+    "disagreements": 2481,
+    "p_value": 2.7203828969493364e-285
+  },
+  "baseline_classification_report": "              precision    recall  f1-score   support\n\n        fake       0.75      0.97      0.85     10399\n        real       0.97      0.70      0.81     11377\n\n    accuracy                           0.83     21776\n   macro avg       0.86      0.84      0.83     21776\nweighted avg       0.86      0.83      0.83     21776\n",
+  "eca_classification_report": "              precision    recall  f1-score   support\n\n        fake       0.87      0.96      0.91     10399\n        real       0.96      0.86      0.91     11377\n\n    accuracy                           0.91     21776\n   macro avg       0.91      0.91      0.91     21776\nweighted avg       0.92      0.91      0.91     21776\n"
+}
