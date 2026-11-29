@@ -148,7 +148,7 @@ reproducible without modifying code for each run.
 PowerShell:
 
 ```powershell
-$env:DATA_DIR="G:\My Drive\Master of AI ML\Semester01-2026\Deep learning\Deep learning Assignment\datasets\ddata"
+$env:DATA_DIR="path\to\ddata"
 $env:OUTPUT_DIR="outputs\dataset_quality"
 $env:CHECK_DUPLICATES="false"
 
